@@ -336,33 +336,112 @@ Possible next steps for the project include:
 
 ---
 
-### Unseen TLE Experiment — Streamlit Validation
+## Unseen TLE Experiment — Independent Element-Set Disagreement
 
-The ORBIT//KEEPER Streamlit interface includes an independent experiment that compares two user-supplied ISS Two-Line Element (TLE) sets. Both element sets are propagated to identical timestamps using SGP4, and their three-dimensional position difference is calculated in kilometres.
+### Overview
 
-**Test configuration:**
-- Satellite: ISS (NORAD ID 25544)
-- Source TLE epoch: 13 May 2026
-- Reference TLE epoch: 10 August 2026
-- Evaluation start: 5 January 2026, 06:31 UTC
-- Evaluation horizon: 55 hours
-- Sampling interval: 10 minutes
-- Valid comparison samples: 331
+The Unseen TLE Experiment evaluates the positional disagreement between two independently supplied Two-Line Element (TLE) sets describing the International Space Station (ISS), NORAD catalogue ID 25544.
 
-**Observed results:**
+Rather than comparing a forecast against an assumed exact orbital trajectory, this experiment propagates both element sets independently using the SGP4 orbital propagation model and compares their calculated positions at common evaluation timestamps.
 
-| Metric | Position difference |
+The experiment is designed to investigate how differences in orbital element estimates and propagation intervals influence predicted satellite positions.
+
+**Important:** This is a reference-TLE disagreement experiment. The later TLE is not treated as exact ground truth, and the resulting positional difference must not be interpreted as measured ISS orbital error.
+
+### 1. Input Element Sets
+
+Two independently supplied ISS element sets were used:
+
+| Parameter | Source TLE | Reference TLE |
+|---|---|---|
+| File | ISS_SOURCE_TLE_20260513.txt | ISS_REFERENCE_TLE_20260810.txt |
+| Satellite | ISS (ZARYA) | ISS (ZARYA) |
+| NORAD ID | 25544 | 25544 |
+| Epoch | 2026-05-13 10:11:17 UTC | 2026-08-10 04:21:53 UTC |
+| Mean motion | 15.49203550 rev/day | 15.49401465 rev/day |
+
+Both element sets identify the same satellite. Their epochs are separated by approximately 2,130.18 hours (88.76 days).
+
+### 2. Evaluation Configuration
+
+Both TLEs were independently propagated using SGP4 to a common evaluation window.
+
+| Parameter | Configuration |
+|---|---|
+| Evaluation date | 2026-12-21 |
+| Start time | 06:55 UTC |
+| Evaluation horizon | 24 hours |
+| Sampling interval | 10 minutes |
+| Successful comparison samples | 145 |
+
+The evaluation window begins after both TLE epochs, making this a forward-propagation experiment.
+
+At the evaluation start:
+
+- Source TLE age: 221.86 days.
+- Reference TLE age: 133.11 days.
+
+Both element sets therefore have substantial epoch offsets relative to the evaluation window. The application flags offsets exceeding 14 days as a caution condition. This is an interpretive warning threshold, not a universal SGP4 validity limit.
+
+### 3. Methodology
+
+Each TLE was independently propagated using SGP4 to calculate its predicted Cartesian position at the same UTC timestamps.
+
+The positional disagreement was calculated using the Euclidean distance between the two propagated position vectors:
+
+\[
+\Delta r =
+\sqrt{
+(x_s-x_r)^2+
+(y_s-y_r)^2+
+(z_s-z_r)^2
+}
+\]
+
+Where:
+
+- \(s\) denotes the source TLE propagation.
+- \(r\) denotes the reference TLE propagation.
+- \(\Delta r\) is the distance between the two calculated positions, expressed in kilometres.
+
+This produces a time series of positional disagreement throughout the evaluation window.
+
+### 4. Experimental Results
+
+The experiment produced 145 successful comparison samples.
+
+| Metric | Result |
 |---|---:|
-| Mean | 901.458 km |
-| Median | 903.434 km |
-| 90th percentile | 1,094.767 km |
+| Mean positional disagreement | 13,578.828 km |
+| Median positional disagreement | 13,579.169 km |
+| 90th percentile disagreement | 13,582.326 km |
 
-**Interpretation**
+The mean and median are closely aligned, while the 90th percentile remains near the same magnitude. This indicates that the disagreement was consistently large throughout the sampled evaluation interval.
 
-Both TLE files were successfully parsed and propagated by SGP4, producing 331 valid comparison samples. The median disagreement was approximately 903 km, demonstrating a substantial difference between the two propagated orbit estimates.
+The two independently propagated trajectories therefore exhibited substantial positional divergence.
 
-An important limitation is that the evaluation window predates both TLE epochs. Therefore, this experiment uses backward propagation over a long time interval. The resulting disagreement must not be interpreted as the accuracy of a forward orbital forecast or as error against the ISS's true position.
+### 5. Interpretation
 
-This experiment validates the interface's TLE upload, parsing, SGP4 propagation, position-difference calculation, statistical reporting and visualisation workflow. It is a software and reference-consistency test, not an independent measurement of orbital prediction accuracy.
+The observed disagreement is associated with the use of different initial orbital element sets and their propagation over substantial intervals beyond their respective epochs.
 
-*ORBIT//KEEPER is an independent undergraduate project for learning, analysis, and experimentation in orbital mechanics and satellite-data processing.*
+Small differences in orbital parameters, particularly those affecting orbital period and phase, can accumulate during propagation and produce large differences in predicted Cartesian positions.
+
+The experiment demonstrates that two TLEs describing the same satellite can produce substantially different propagated positions when evaluated far beyond their original epochs.
+
+However, the results do not establish which element set provides the more accurate representation of the ISS orbit. Neither TLE was independently validated against precise orbit determination data or contemporaneous tracking observations.
+
+Consequently, the approximately 13,579 km mean disagreement represents model-to-model positional disagreement, not measured satellite positioning error.
+
+### 6. Scientific Significance
+
+This experiment highlights an important limitation of orbital forecasting based exclusively on historical TLE data: propagation results must be interpreted in the context of element-set age, orbital parameter differences and the availability of independent reference observations.
+
+It also establishes a foundation for further ORBIT//KEEPER experiments involving:
+
+- TLE age and propagation sensitivity.
+- Positional disagreement across different element-set epochs.
+- Short-term versus long-term propagation comparisons.
+- Fresh-reference TLE validation.
+- Error growth analysis against independently obtained orbital observations.
+
+**Conclusion:** ORBIT//KEEPER successfully propagated two independently supplied ISS TLEs to a common evaluation window and quantified their positional disagreement. The resulting approximately 13,579 km mean separation demonstrates substantial divergence between the two long-range SGP4 predictions, while also highlighting the importance of TLE freshness and independent orbital validation.
