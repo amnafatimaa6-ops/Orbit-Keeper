@@ -7,6 +7,19 @@
 ORBIT//KEEPER is an undergraduate space-science project that studies the orbit of the International Space Station (ISS). It uses historical satellite tracking data, tests how well an orbit model follows later observations, investigates changes in the ISS orbit, and creates saved forecasts for future times.
 
 ---
+## Project Demonstrations
+
+### ORBIT//KEEPER CONTROL
+
+<p align="center">
+  <img src="demo.gif" width="100%" alt="ORBIT//KEEPER Dashboard Demo">
+</p>
+
+### Orbital Experiments
+
+<p align="center">
+  <img src="experiment.gif" width="100%" alt="ORBIT//KEEPER Experimental Demo">
+</p>
 
 ## 1. The idea, in simple words
 
