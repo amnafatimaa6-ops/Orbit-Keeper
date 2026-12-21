@@ -336,4 +336,33 @@ Possible next steps for the project include:
 
 ---
 
+### Unseen TLE Experiment — Streamlit Validation
+
+The ORBIT//KEEPER Streamlit interface includes an independent experiment that compares two user-supplied ISS Two-Line Element (TLE) sets. Both element sets are propagated to identical timestamps using SGP4, and their three-dimensional position difference is calculated in kilometres.
+
+**Test configuration:**
+- Satellite: ISS (NORAD ID 25544)
+- Source TLE epoch: 13 May 2026
+- Reference TLE epoch: 10 August 2026
+- Evaluation start: 5 January 2026, 06:31 UTC
+- Evaluation horizon: 55 hours
+- Sampling interval: 10 minutes
+- Valid comparison samples: 331
+
+**Observed results:**
+
+| Metric | Position difference |
+|---|---:|
+| Mean | 901.458 km |
+| Median | 903.434 km |
+| 90th percentile | 1,094.767 km |
+
+**Interpretation**
+
+Both TLE files were successfully parsed and propagated by SGP4, producing 331 valid comparison samples. The median disagreement was approximately 903 km, demonstrating a substantial difference between the two propagated orbit estimates.
+
+An important limitation is that the evaluation window predates both TLE epochs. Therefore, this experiment uses backward propagation over a long time interval. The resulting disagreement must not be interpreted as the accuracy of a forward orbital forecast or as error against the ISS's true position.
+
+This experiment validates the interface's TLE upload, parsing, SGP4 propagation, position-difference calculation, statistical reporting and visualisation workflow. It is a software and reference-consistency test, not an independent measurement of orbital prediction accuracy.
+
 *ORBIT//KEEPER is an independent undergraduate project for learning, analysis, and experimentation in orbital mechanics and satellite-data processing.*
