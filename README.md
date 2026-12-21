@@ -15,11 +15,6 @@ ORBIT//KEEPER is an undergraduate space-science project that studies the orbit o
   <img src="demo.gif" width="100%" alt="ORBIT//KEEPER Dashboard Demo">
 </p>
 
-### Orbital Experiments
-
-<p align="center">
-  <img src="experiment.gif" width="100%" alt="ORBIT//KEEPER Experimental Demo">
-</p>
 
 ## 1. The idea, in simple words
 
@@ -348,6 +343,12 @@ Possible next steps for the project include:
 - **NASA ISS update used in the November 2025 investigation:** https://www.nasa.gov/blogs/spacestation/2025/11/19/station-orbiting-higher-as-exercise-research-and-maintenance-continue/
 
 ---
+### Orbital Experiment
+
+<p align="center">
+  <img src="experiment.gif" width="100%" alt="ORBIT//KEEPER Experimental Demo">
+</p>
+
 
 ## Unseen TLE Experiment — Independent Element-Set Disagreement
 
